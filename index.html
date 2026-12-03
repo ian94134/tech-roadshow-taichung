@@ -45,6 +45,10 @@ a:focus-visible{outline:3px solid #00AAFF;outline-offset:3px}
 .page-end{padding-bottom:112px !important}
 section[id]{scroll-margin-top:12px}
 }
+.reg-dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:24px;background:#FFFFFF;color:#0A1342;box-shadow:0 30px 80px rgba(10,19,66,.35);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+.reg-dialog::backdrop{background:rgba(10,19,66,.55)}
+.reg-dialog .reg-close:hover{background:#0A1342}
+.reg-dialog button:focus-visible{outline:3px solid #00AAFF;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -511,5 +515,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 </div>
+<dialog id="reg-success" class="reg-dialog" aria-labelledby="reg-success-title">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 36px clamp(22px, 5vw, 36px) 30px; text-align: center">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 999px; background: #DDF8EA"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0A8A5F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h2 id="reg-success-title" tabindex="-1" autofocus style="outline: none; margin: 0; font-size: 26px; font-weight: 900; letter-spacing: 0.06em; color: #0A1342">報名成功</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #33405F">報名成功通知信與報到序號已寄出，<br>如未收到郵件請洽：</p>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 16px; background: #F2F8FE; font-size: 16px; line-height: 1.6; color: #0A1342">
+<span style="font-weight: 700">KPMG：張小姐</span>
+<a href="tel:+886281016666,23658" style="font-weight: 700; text-decoration: none">02 8101 6666 #23658</a>
+<a href="mailto:ollychang@kpmg.com.tw" style="font-weight: 700; text-decoration: none; word-break: break-all">ollychang@kpmg.com.tw</a>
+</div>
+<form method="dialog" style="width: 100%; margin: 4px 0 0">
+<button class="reg-close" type="submit" style="width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: #014CFF; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; cursor: pointer">我知道了</button>
+</form>
+</div>
+</dialog>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+if(!(q.has('registered')||location.hash==='#registered'))return;
+var d=document.getElementById('reg-success');
+if(!d||typeof d.showModal!=='function')return;
+d.showModal();
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'registration_success'});
+})();
+</script>
 </body>
 </html>
